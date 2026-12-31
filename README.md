@@ -10,7 +10,7 @@
 
 ```mermaid
 flowchart LR
-  A[Claude가 4주 치 과제 작성<br/>issues/YYYY-MM/Wnn.md] --> B[scripts/create-issues.sh<br/>이슈 생성]
+  A[Claude가 4주 치 과제 작성<br/>issues/YYYY-MM/Wnn.md] --> B[GitHub Actions<br/>매주 월요일 06:00 이슈 열림]
   B --> C[평일 50분<br/>종이 노트]
   C --> D[주말 3.5시간<br/>코드 구현 + md 정리]
   D --> E[PR: Closes #n<br/>주간 회고]
@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 1. 월말에 회고와 함께 다음 달 과제를 요청한다 → `issues/YYYY-MM/` 에 주차별 파일이 생긴다.
-2. `bash scripts/create-issues.sh issues/YYYY-MM` 으로 이슈를 만든다.
+2. 과제 파일을 `main` 에 push 해 두면, 매주 월요일 06:00(KST)에 그 주 이슈가 자동으로 열린다.
 3. 주마다 `week/2027-wnn` 브랜치에서 작업하고, PR 본문에 `Closes #이슈번호` 를 적어 머지한다.
 4. 이슈의 체크박스는 평일에 휴대폰으로 체크해도 된다. 공부는 책상에서만 한다.
 
@@ -67,11 +67,12 @@ studying-mj/
 ├── ROADMAP.md                  # 시간표, 교재·사이트, 운영 규칙
 ├── .github/
 │   ├── ISSUE_TEMPLATE/         # weekly-assignment.md, single-task.md
+│   ├── workflows/              # open-weekly-issue.yml (월요일 06:00 KST)
 │   └── pull_request_template.md  # 주간 회고 양식
 ├── issues/
 │   └── 2027-01/                # W01.md ~ W04.md (이슈 본문 원본)
 ├── scripts/
-│   └── create-issues.sh        # 라벨·마일스톤·이슈 생성
+│   └── create-issues.sh        # 라벨·마일스톤·이슈 생성 (Actions가 --due 로 실행)
 ├── math/
 │   ├── 01-counting-probability/
 │   ├── 02-statistics/

@@ -81,9 +81,11 @@
 
 ## 5. 과제 받는 법
 
-- **월말**: W04 PR의 월간 회고를 Claude에게 전달하고 다음 달 과제를 요청한다. `issues/YYYY-MM/Wnn.md` 가 만들어진다.
-- **이슈 생성**: `bash scripts/create-issues.sh issues/YYYY-MM`. 같은 제목의 이슈가 있으면 건너뛰므로 다시 실행해도 된다.
-- **이슈 파일 형식**: 1행 `title:`, 2행 `labels:`, 3행 `milestone:`, 4행 `---`, 5행부터 본문.
+- **월말**: W04 PR의 월간 회고를 Claude에게 전달하고 다음 달 과제를 요청한다. `issues/YYYY-MM/Wnn.md` 가 만들어지면 `main` 에 push 한다.
+- **이슈는 자동으로 열린다**: GitHub Actions(`.github/workflows/open-weekly-issue.yml`)가 매주 월요일 06:00(KST)에 `opens:` 날짜가 된 과제만 이슈로 연다. 실행이 빠진 주가 있어도 다음 실행 때 밀린 것까지 연다.
+- **과제 파일이 없으면 아무것도 열리지 않는다.** 다음 달 파일을 그 달 첫 월요일 전에 push 해 둔다.
+- **이슈 파일 형식**: 첫 `---` 줄 위에 `title:`, `labels:`, `milestone:`, `opens: YYYY-MM-DD`(그 주 월요일), 그 아래가 본문.
+- **수동 실행**: Actions 탭에서 "Open weekly issue" → Run workflow. 한 달 치를 미리 열려면 `bash scripts/create-issues.sh issues/YYYY-MM`.
 - **보충 과제**: 이슈 템플릿 "단일 과제"로 직접 만든다.
 
 ## 6. 운영 규칙

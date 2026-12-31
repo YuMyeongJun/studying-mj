@@ -1,0 +1,20 @@
+name: Open weekly issue
+
+on:
+  schedule:
+    - cron: "0 21 * * 0" # 일요일 21:00 UTC = 월요일 06:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open issues that are due
+        run: bash scripts/create-issues.sh --due
+        env:
+          GH_TOKEN: ${{ github.token }}
